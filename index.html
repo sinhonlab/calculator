@@ -111,19 +111,13 @@ button{font:600 16px "Gowun Dodum",sans-serif;min-height:48px;border-radius:12px
 .pick [hidden]{display:none}.picks{display:grid;gap:14px}
 </style>
 <section class="band" id="pan"><div class="in">
-<p class="ad">[광고] 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-<h2 style="margin-bottom:18px">신혼랩이 고른 신혼집 살림템</h2>
+<p class="ad">[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<h2 style="margin-bottom:18px">외식 줄이고 집밥 시작할 때 보기 좋은 살림템</h2>
 <div class="picks">
 <div class="pick">
 <div><h3>테팔 티타늄골드 멀티 8종 세트</h3>
-<p class="soft">자리를 덜 차지하는지, 코팅이 잘 돼 있는지를 보고 골랐어요.</p></div>
+<p class="soft">자리를 덜 차지하는지, 코팅이 어떤지 비교해 볼 만해요.</p></div>
 <a data-pick="pot" target="_blank" rel="sponsored noopener" hidden>쿠팡에서 가격 보기</a>
-<span class="wait">링크 준비 중</span>
-</div>
-<div class="pick">
-<div><h3>쉐프본 전기식기건조기 클리쉐65프로</h3>
-<p class="soft">6인용, 65L예요. 가로 50cm, 깊이 38cm, 높이 44cm라서 사기 전에 놓을 자리부터 재 보세요.</p></div>
-<a data-pick="dryer" target="_blank" rel="sponsored noopener" hidden>쿠팡에서 가격 보기</a>
 <span class="wait">링크 준비 중</span>
 </div>
 </div>
@@ -180,7 +174,7 @@ function draw(){
 }
 $('list').innerHTML=RATES.map(x=>`<button type="button" data-r="${x}"><span>${x}%</span><span class="tr"><i></i></span><b></b></button>`).join('');
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){IDS.forEach((id,i)=>{if(typeof s.v?.[i]==='string')$(id).value=s.v[i]});const e=[...document.getElementsByName('rate')].find(e=>e.value===s.r);if(e)e.checked=true}}catch(e){}
-const PICKS={pot:'',dryer:''};/* 쿠팡 파트너스 링크: 채널 등록 뒤에 넣기 */document.querySelectorAll('[data-pick]').forEach(e=>{const u=PICKS[e.dataset.pick];if(u){e.href=u;e.hidden=false;e.nextElementSibling.hidden=true}});
+const PICKS={pot:'https://link.coupang.com/a/jSey5CBrqu'};document.querySelectorAll('[data-pick]').forEach(e=>{const u=PICKS[e.dataset.pick];if(u){e.href=u;e.hidden=false;e.nextElementSibling.hidden=true}});
 addEventListener('input',draw);addEventListener('change',draw);
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('r'+b.dataset.r).click()});
 $('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
