@@ -73,7 +73,7 @@ button{font:600 16px "Gowun Dodum",sans-serif;min-height:48px;border-radius:12px
 </fieldset>
 </div>
 <div>
-<img class="seals" id="seals" src="seal-joy.webp" width="1024" height="646" alt="서로 안고 있는 분홍 물범 커플">
+<img class="seals" id="seals" src="seal-joy.png" width="1024" height="646" alt="서로 안고 있는 분홍 물범 커플">
 <div class="out" id="out">
 <div aria-live="polite"><p class="tagline" id="who"></p><p id="lead"></p><p class="big" id="big"></p><p id="say"></p></div>
 <div class="split" aria-hidden="true"><i class="s1" id="b1"></i><i class="s2" id="b2"></i><i class="s3" id="b3"></i></div>
@@ -152,7 +152,7 @@ const calc=r=>{const pay=num('payA')+num('payB'),fix=num('home')+num('fixed'),sa
 const picked=()=>document.querySelector('[name=rate]:checked').value;
 const rate=()=>picked()==='own'?Math.min(100,num('ownRate')):+picked();
 const WHO=[[45,'lux','플렉스 물범 · 노후가 걱정돼요','선글라스와 쇼핑백으로 사치하는 물범 부부, 생각풍선 속에는 30년 뒤 가난해진 모습'],[55,'calm','여유 물범 · 조금만 더 올려 봐요','윙크하는 물범 부부'],[65,'joy','알뜰 물범 · 잘하고 있어요','활짝 웃는 물범 부부'],[75,'worry','야무진 물범 · 돈이 쌓여요','눈빛이 야무진 물범 부부와 금화'],[85,'hard','절약 고수 물범 · 조금만 버텨요','이를 악물고 참는 물범 부부와 금화'],[999,'hungry','저축왕 물범 · 배고파도 부자예요','홀쭉하고 배고프지만 금화에 둘러싸여 왕관을 쓴 물범 부부']];
-WHO.forEach(w=>{new Image().src='seal-'+w[1]+'.webp'});
+WHO.forEach(w=>{new Image().src='seal-'+w[1]+'.png'});
 let text='';
 function draw(){
   const r=rate(),c=calc(r),ok=c.live>=-1e-9,max=c.pay>0?Math.max(0,Math.floor((c.pay-c.fix)/c.pay*100)):0;
@@ -162,7 +162,7 @@ function draw(){
   if(!c.pay){$('lead').textContent='월급을 넣어 주세요';$('big').textContent='0원';$('say').textContent='두 사람의 실수령 월급을 더해 계산해요.'}
   else{$('lead').textContent='저축률 '+r+(ok?'%면 1년에':'%에 성공하면 1년에');$('big').textContent=man(c.save*12);
     $('say').textContent=ok?'하루 '+won(Math.max(0,c.day))+'으로 둘이 생활해요. 한 사람당 '+won(Math.max(0,c.day)/2)+'이에요.':'지금은 고정비 때문에 매달 '+man(-c.live)+'이 모자라요.'}
-  const src='seal-'+(c.pay?w[1]:'calm')+'.webp';if($('seals').getAttribute('src')!==src){$('seals').src=src;$('seals').alt=c.pay?w[3]:'서로 안고 있는 분홍 물범 커플'}
+  const src='seal-'+(c.pay?w[1]:'calm')+'.png';if($('seals').getAttribute('src')!==src){$('seals').src=src;$('seals').alt=c.pay?w[3]:'서로 안고 있는 분홍 물범 커플'}
   const t=Math.max(c.pay,c.save+c.fix)||1;
   $('b1').style.width=c.save/t*100+'%';$('b2').style.width=c.fix/t*100+'%';$('b3').style.width=Math.max(0,c.live)/t*100+'%';
   $('save').textContent=man(c.save);$('fix').textContent=man(c.fix);$('live').textContent=ok?man(Math.max(0,c.live)):'없음';
