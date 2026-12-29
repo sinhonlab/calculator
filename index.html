@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>신혼부부 저축률 계산기</title>
+<meta name="claude:search" content="신혼부부가 두 사람의 월급과 고정비를 넣고 목표 저축률을 40%에서 90%까지 고르면, 매달 모을 돈과 하루에 쓸 수 있는 돈을 보여 주는 계산기. 저축률별 하루 예산 비교와 결과 복사 버튼이 있다. 연분홍 바탕, 자줏빛 결과 카드, 예산에 따라 하트나 눈물이 붙는 분홍 물범 커플 그림. 저축 계산기, 생활비 예산 계산기.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff1f7,#22141d);--ink:light-dark(#4b3541,#fbeaf3);--soft:light-dark(#775b6a,#cfb2c1);--card:light-dark(#fff,#321f2b);--line:light-dark(#dfbfd0,#5c4150);--mauve:light-dark(#a24570,#7a3557);--link:light-dark(#a24570,#f0a9ca);--sun:#ffd86b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px)}
+p{margin:0}.soft{color:var(--soft)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;gap:24px 48px}
+@media(min-width:820px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.fields label{font-weight:600;font-size:15px}
+.box{display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin-top:5px;padding-right:12px;color:var(--soft);font-weight:400}
+.box:focus-within{border-color:var(--link)}
+.box input{flex:1;width:100%;height:48px;border:0;background:none;color:var(--ink);font:600 18px "Gowun Dodum",sans-serif;padding:0 8px 0 12px;text-align:right;outline:0;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rates label{position:relative;display:block}.rates input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.rates span{display:grid;place-items:center;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:17px}
+.rates input:checked+span{background:var(--mauve);border-color:var(--mauve);color:#fff}
+.rates input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+.rates .own{grid-column:1/-1}#ownBox{margin-top:8px}#ownBox[hidden]{display:none}
+.seals{display:block;width:min(100%,430px);height:auto;margin:0 auto -4px;position:relative}
+.tagline{display:inline-block;background:#fff;color:#7a3557;border-radius:999px;padding:3px 14px;margin-bottom:12px;font-family:"Jua","Gowun Dodum",sans-serif}
+#list small{display:block;font:14px "Gowun Dodum",sans-serif;color:var(--soft)}
+.out{background:var(--mauve);color:#fff;border-radius:24px;padding:clamp(22px,4vw,36px)}
+.out .big{font-size:clamp(42px,9vw,68px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin:4px 0 6px;overflow-wrap:anywhere}
+.split{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:22px 0 14px;background:#ffffff30}
+.split i{display:block;height:100%;transition:width .25s}.s1{background:var(--sun)}.s2{background:#ffffff70}.s3{background:#fff}
+.rows{display:grid;gap:8px;margin:0}.rows div{display:flex;align-items:center;gap:10px}.rows dt{flex:1;display:flex;align-items:center;gap:10px}.rows dt::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}.rows dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.note{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff45}
+button{font:600 16px "Gowun Dodum",sans-serif;min-height:48px;border-radius:12px;cursor:pointer}
+#copy{margin-top:18px;width:100%;border:0;background:#fff;color:#7a3557}
+</style>
+<main>
+<section class="band"><div class="in top">
+<div>
+<h1>신혼부부 저축률 계산기</h1>
+<p class="soft" style="margin-top:10px">저축률을 올리면 1년에 얼마나 모을 수 있을까요? 처음 숫자는 예시예요.</p>
+<div class="fields">
+<label for="payA">남편 월급 (실수령)<span class="box"><input id="payA" inputmode="decimal" autocomplete="off" value="300">만원</span></label>
+<label for="payB">아내 월급 (실수령)<span class="box"><input id="payB" inputmode="decimal" autocomplete="off" value="280">만원</span></label>
+<label for="home">월세·대출 이자<span class="box"><input id="home" inputmode="decimal" autocomplete="off" value="60">만원</span></label>
+<label for="fixed">보험·통신·구독<span class="box"><input id="fixed" inputmode="decimal" autocomplete="off" value="40">만원</span></label>
+</div>
+<p class="soft" style="font-size:14px;margin-top:8px">적금과 투자는 저축이니 고정비에 넣지 마세요.</p>
+<fieldset><legend>목표 저축률</legend>
+<div class="rates">
+<label><input type="radio" name="rate" id="r40" value="40"><span>40%</span></label>
+<label><input type="radio" name="rate" id="r50" value="50"><span>50%</span></label>
+<label><input type="radio" name="rate" id="r60" value="60" checked><span>60%</span></label>
+<label><input type="radio" name="rate" id="r70" value="70"><span>70%</span></label>
+<label><input type="radio" name="rate" id="r80" value="80"><span>80%</span></label>
+<label><input type="radio" name="rate" id="r90" value="90"><span>90%</span></label>
+<label class="own"><input type="radio" name="rate" id="rOwn" value="own"><span>직접 입력</span></label>
+</div>
+<label id="ownBox" class="box" for="ownRate" hidden><input id="ownRate" inputmode="decimal" autocomplete="off" value="65" aria-label="직접 입력한 저축률">%</label>
+</fieldset>
+</div>
+<div>
+<img class="seals" id="seals" src="seal-joy.webp" width="1024" height="646" alt="서로 안고 있는 분홍 물범 커플">
+<div class="out" id="out">
+<div aria-live="polite"><p class="tagline" id="who"></p><p id="lead"></p><p class="big" id="big"></p><p id="say"></p></div>
+<div class="split" aria-hidden="true"><i class="s1" id="b1"></i><i class="s2" id="b2"></i><i class="s3" id="b3"></i></div>
+<dl class="rows">
+<div><dt style="--c:var(--sun)">매달 모을 돈</dt><dd id="save"></dd></div>
+<div><dt style="--c:#ffffff70">고정비</dt><dd id="fix"></dd></div>
+<div><dt style="--c:#fff">한 달 생활비</dt><dd id="live"></dd></div>
+</dl>
+<p class="note" id="note"></p>
+<button id="copy" type="button">결과 복사하기</button>
+</div></div>
+</div></section>
+
+<style>
+.cmp{background:var(--card)}
+#list{display:grid;gap:4px;margin-top:20px}
+#list button{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(104px,auto);gap:14px;align-items:center;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:6px 10px}
+#list button[aria-pressed=true]{background:var(--bg)}
+#list .tr{height:18px;border-radius:6px;background:light-dark(#f5e2ec,#472e3c);overflow:hidden}#list .tr i{display:block;height:100%;border-radius:6px;background:var(--link)}
+#list b{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section class="band cmp"><div class="in">
+<h2>저축률을 올리면 1년에 모으는 돈</h2>
+<div id="list"></div>
+<p class="soft" style="font-size:14px;margin-top:14px">한 달을 30일로 계산했어요. 이자와 수익은 넣지 않았어요.</p>
+</div></section>
+
+<style>
+.ad{font-size:15px;font-weight:600;margin-bottom:18px}
+.pick{display:grid;gap:18px;background:var(--card);border-radius:24px;padding:clamp(20px,4vw,32px)}
+@media(min-width:720px){.pick{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.pick h3{font-size:20px;line-height:1.35;margin:0 0 8px}
+.pick a,.pick .wait{display:grid;place-items:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:700}
+.pick a{background:var(--mauve);color:#fff;text-decoration:none}.pick .wait{border:1.5px dashed var(--line);color:var(--soft)}
+.pick [hidden]{display:none}.picks{display:grid;gap:14px}
+</style>
+<section class="band" id="pan"><div class="in">
+<p class="ad">[광고] 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<h2 style="margin-bottom:18px">신혼랩이 고른 신혼집 살림템</h2>
+<div class="picks">
+<div class="pick">
+<div><h3>테팔 티타늄골드 멀티 8종 세트</h3>
+<p class="soft">자리를 덜 차지하는지, 코팅이 잘 돼 있는지를 보고 골랐어요.</p></div>
+<a data-pick="pot" target="_blank" rel="sponsored noopener" hidden>쿠팡에서 가격 보기</a>
+<span class="wait">링크 준비 중</span>
+</div>
+<div class="pick">
+<div><h3>쉐프본 전기식기건조기 클리쉐65프로</h3>
+<p class="soft">6인용, 65L예요. 가로 50cm, 깊이 38cm, 높이 44cm라서 사기 전에 놓을 자리부터 재 보세요.</p></div>
+<a data-pick="dryer" target="_blank" rel="sponsored noopener" hidden>쿠팡에서 가격 보기</a>
+<span class="wait">링크 준비 중</span>
+</div>
+</div>
+</div></section>
+
+<style>
+.go{display:grid;gap:20px}@media(min-width:720px){.go{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.go a[hidden],.soon[hidden]{display:none!important}.soon{display:grid;place-items:center;min-height:52px;padding:0 28px;border-radius:12px;border:1.5px dashed var(--link);color:var(--link);font:18px "Jua",sans-serif}
+.go a{display:grid;place-items:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--mauve);color:#fff;font-weight:700;text-decoration:none}
+</style>
+<section class="band"><div class="in go">
+<div><h2 id="bookT">12월 30일, 부부가계부가 나와요</h2>
+<p class="soft" style="margin-top:8px">남편·아내·함께 쓴 돈을 나눠 적으면 지금 써도 되는 돈이 보여요. 구글 로그인 후 사본을 만들어 쓰는 무료 시트예요.</p></div>
+<div><span class="soon" id="soon">12월 30일 출시</span></div>
+</div>
+<p class="in soft" style="font-size:14px;margin-top:28px">만든 곳 @sinhon.lab · 입력한 숫자는 지금 쓰는 브라우저에만 저장돼요.</p>
+</section>
+<style>
+body{font-synthesis:none}
+legend,.fields label,.rates span,.box input,.out .big,.rows dd,button,#list b,#list span,.ad,.pick h3,.pick a,.pick .wait,.go a{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+.fields label .box{font-family:"Gowun Dodum",sans-serif}
+.fields label,legend{font-size:17px}.box input,.rates span{font-size:20px}button,.go a,.pick a,.pick .wait{font-size:18px}.pick h3{font-size:22px}
+</style>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),IDS=['payA','payB','home','fixed','ownRate'],KEY='sinhon-savings-1',RATES=[40,50,60,70,80,90];
+const num=i=>{const n=parseFloat($(i).value.replace(/[^\d.]/g,''));return isFinite(n)?Math.min(n,1e6):0};
+const man=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'만원';
+const won=n=>(Math.floor(n*10000/100+1e-6)*100).toLocaleString('ko-KR')+'원';
+const calc=r=>{const pay=num('payA')+num('payB'),fix=num('home')+num('fixed'),save=pay*r/100,live=pay-save-fix;return{pay,fix,save,live,day:live/30}};
+const picked=()=>document.querySelector('[name=rate]:checked').value;
+const rate=()=>picked()==='own'?Math.min(100,num('ownRate')):+picked();
+const WHO=[[45,'lux','플렉스 물범 · 노후가 걱정돼요','선글라스와 쇼핑백으로 사치하는 물범 부부, 생각풍선 속에는 30년 뒤 가난해진 모습'],[55,'calm','여유 물범 · 조금만 더 올려 봐요','윙크하는 물범 부부'],[65,'joy','알뜰 물범 · 잘하고 있어요','활짝 웃는 물범 부부'],[75,'worry','야무진 물범 · 돈이 쌓여요','눈빛이 야무진 물범 부부와 금화'],[85,'hard','절약 고수 물범 · 조금만 버텨요','이를 악물고 참는 물범 부부와 금화'],[999,'hungry','저축왕 물범 · 배고파도 부자예요','홀쭉하고 배고프지만 금화에 둘러싸여 왕관을 쓴 물범 부부']];
+WHO.forEach(w=>{new Image().src='seal-'+w[1]+'.webp'});
+let text='';
+function draw(){
+  const r=rate(),c=calc(r),ok=c.live>=-1e-9,max=c.pay>0?Math.max(0,Math.floor((c.pay-c.fix)/c.pay*100)):0;
+  $('ownBox').hidden=picked()!=='own';
+  const w=WHO.find(x=>r<x[0]);
+  $('who').textContent=c.pay?w[2]:'물범 부부가 기다려요';$('who').hidden=false;
+  if(!c.pay){$('lead').textContent='월급을 넣어 주세요';$('big').textContent='0원';$('say').textContent='두 사람의 실수령 월급을 더해 계산해요.'}
+  else{$('lead').textContent='저축률 '+r+(ok?'%면 1년에':'%에 성공하면 1년에');$('big').textContent=man(c.save*12);
+    $('say').textContent=ok?'하루 '+won(Math.max(0,c.day))+'으로 둘이 생활해요. 한 사람당 '+won(Math.max(0,c.day)/2)+'이에요.':'지금은 고정비 때문에 매달 '+man(-c.live)+'이 모자라요.'}
+  const src='seal-'+(c.pay?w[1]:'calm')+'.webp';if($('seals').getAttribute('src')!==src){$('seals').src=src;$('seals').alt=c.pay?w[3]:'서로 안고 있는 분홍 물범 커플'}
+  const t=Math.max(c.pay,c.save+c.fix)||1;
+  $('b1').style.width=c.save/t*100+'%';$('b2').style.width=c.fix/t*100+'%';$('b3').style.width=Math.max(0,c.live)/t*100+'%';
+  $('save').textContent=man(c.save);$('fix').textContent=man(c.fix);$('live').textContent=ok?man(Math.max(0,c.live)):'없음';
+  $('note').textContent=!c.pay?'':(r<=90?'저축률을 10%p 올리면 1년에 '+man(c.pay*1.2)+'을 더 모아요. ':'')+(max>0?'지금 고정비로는 최대 '+max+'%까지 가능해요.':'지금은 고정비가 월급보다 많아요.')+(ok?'':' 고정비를 줄이면 더 올릴 수 있어요.');
+  $('copy').disabled=!c.pay;
+  text='우리 부부가 저축률 '+r+'%로 살면 1년에 '+man(c.save*12)+'! '+(ok?'하루 '+won(Math.max(0,c.day))+'으로 생활해요.':'지금은 고정비 때문에 매달 '+man(-c.live)+'이 모자라요.')+' (신혼부부 저축률 계산기 @sinhon.lab)';
+  RATES.forEach((x,i)=>{const k=calc(x),b=$('list').children[i];b.setAttribute('aria-pressed',x===r);b.querySelector('i').style.width=(c.pay?x/90*100:0)+'%';b.querySelector('b').innerHTML=man(k.save*12)+'<small>'+(!c.pay?'':k.live>=-1e-9?'하루 '+won(Math.max(0,k.day)):'고정비 줄이기 필요')+'</small>'});
+  try{localStorage.setItem(KEY,JSON.stringify({v:IDS.map(i=>$(i).value),r:picked()}))}catch(e){}
+}
+$('list').innerHTML=RATES.map(x=>`<button type="button" data-r="${x}"><span>${x}%</span><span class="tr"><i></i></span><b></b></button>`).join('');
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){IDS.forEach((id,i)=>{if(typeof s.v?.[i]==='string')$(id).value=s.v[i]});const e=[...document.getElementsByName('rate')].find(e=>e.value===s.r);if(e)e.checked=true}}catch(e){}
+const PICKS={pot:'',dryer:''};/* 쿠팡 파트너스 링크: 채널 등록 뒤에 넣기 */document.querySelectorAll('[data-pick]').forEach(e=>{const u=PICKS[e.dataset.pick];if(u){e.href=u;e.hidden=false;e.nextElementSibling.hidden=true}});
+addEventListener('input',draw);addEventListener('change',draw);
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('r'+b.dataset.r).click()});
+$('copy').addEventListener('click',async()=>{let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
+  $('copy').textContent=ok?'복사했어요':'복사가 안 돼요. 화면을 캡처해 주세요';setTimeout(()=>$('copy').textContent='결과 복사하기',2200)});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
